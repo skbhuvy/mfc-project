@@ -1,0 +1,29 @@
+I want you to make a 'gamified learning platform' 
+come up with a name for it
+Use Django with bootstrap
+connect to postgresql
+
+with the following tables
+student_id, student_name, xp
+quiz_id, quiz_title, max_score
+score_id, student_id, quiz_id, score_achieved, submission_date
+ah yes one more table for ID password storing
+(one table per line)
+
+for now just make UI using bootstrap
+
+First make a login page username and password 
+write logic to log in and sign up
+the dashboard should consist of a topbar with the app's name in the centre, which would bring you back to the dashboard if pressed, and the user's name on the right side. The left end of the topbar should consist of different buttons with the following functions:
+1. Quizzes page
+2. Performance Analytics page
+3. Flashcard generator page
+4. Notes (to self reflect and set targets)
+5. a stats page which would show player stats like HP, XP, level, ..etc
+For now let those pages redirect to a blank page
+
+I am planning to add some features like
+there should be different substats like atk def hp crit rate crit dmg and then students should be allowed to allocate one stat point to each of these whenever they level up
+each stat point should increase these stats in different amounts to keep things balanced
+They should also earn coins for quizzes which can be used later (I'll tell what the shop page should have) 
+We'll also add gear that can be purchased and levelled up (we'll deal with this later)

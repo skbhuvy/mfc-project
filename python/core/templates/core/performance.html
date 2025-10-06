@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header bg-success text-white">
+      <h2>Performance Analytics</h2>
+    </div>
+    <div class="card-body">
+      <h5>Your Quiz Performance</h5>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Quiz</th>
+            <th>Score</th>
+            <th>Max Score</th>
+            <th>XP Awarded</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for score in scores %}
+          <tr>
+            <td>{{ score.quiz.title }}</td>
+            <td>{{ score.score_achieved }}</td>
+            <td>{{ score.quiz.max_score }}</td>
+            <td>{{ score.xp_awarded }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4">No performance data available.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

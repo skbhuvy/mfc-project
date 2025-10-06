@@ -1,0 +1,85 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<div class="container mt-4">
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+      <h2>Welcome, {{ student.user.username }}!</h2>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <h5>Profile</h5>
+          <ul class="list-group mb-3">
+            <li class="list-group-item">HP: <strong>{{ student.hp }}</strong></li>
+            <li class="list-group-item">XP: <strong>{{ student.xp }}</strong></li>
+            <li class="list-group-item">Level: <strong>{{ student.level }}</strong></li>
+            <li class="list-group-item">Coins: <strong>{{ student.coins }}</strong></li>
+            <li class="list-group-item">Mana: <strong>{{ student.mana }}</strong></li>
+            <li class="list-group-item">Attendance: <strong>{{ student.attendance_percentage }}%</strong></li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <h5>Badges</h5>
+          <a href="{% url 'badges' %}" class="btn btn-outline-success btn-sm mb-2">View Badges</a>
+          <h5>Attendance Streak</h5>
+          <a href="{% url 'attendance_streak' %}" class="btn btn-outline-info btn-sm mb-2">View Streak</a>
+        </div>
+      </div>
+      <h5 class="mt-4">Scores</h5>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Quiz</th>
+            <th>Subtopic</th>
+            <th>Score</th>
+            <th>Max Score</th>
+            <th>XP</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for score in student.score_set.all %}
+            <tr>
+              <td>{{ score.quiz.title }}</td>
+              <td>{{ score.quiz.subtopic.name }}</td>
+              <td>{{ score.score_achieved }}</td>
+              <td>{{ score.quiz.max_score }}</td>
+              <td>{{ score.xp_awarded }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5">No scores available yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <a href="{% url 'flashcards' %}" class="btn btn-primary w-100 mb-2">View Flashcards</a>
+        </div>
+        <div class="col-md-4">
+          <a href="{% url 'notes' %}" class="btn btn-secondary w-100 mb-2">Notes & SWOT</a>
+        </div>
+        <div class="col-md-4">
+          <a href="{% url 'stats' %}" class="btn btn-info w-100 mb-2">Stats</a>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-md-4">
+          <a href="{% url 'leaderboard' %}" class="btn btn-warning w-100 mb-2">Leaderboard</a>
+        </div>
+        <div class="col-md-4">
+          <a href="{% url 'progress_graph' %}" class="btn btn-success w-100 mb-2">XP Progress Graph</a>
+        </div>
+        <div class="col-md-4">
+          <a href="{% url 'feedback' %}" class="btn btn-dark w-100 mb-2">Teacher Feedback</a>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-md-12">
+          <a href="{% url 'motivational_quote' %}" class="btn btn-outline-primary w-100">Motivational Quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

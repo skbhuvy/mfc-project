@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>{{ student.user.username }}'s Stats - Level {{ student.level }}</h2>
+    <p>Coins: {{ student.coins }}</p>
+    
+    <label for="hp">HP</label>
+    <div class="progress mb-3" id="hp">
+        <div class="progress-bar bg-danger" role="progressbar" style="width: {{ student.hp }}%" aria-valuenow="{{ student.hp }}" aria-valuemin="0" aria-valuemax="100">{{ student.hp }}</div>
+    </div>
+
+    <label for="mana">Mana</label>
+    <div class="progress mb-3" id="mana">
+        <div class="progress-bar bg-primary" role="progressbar" style="width: {{ student.mana }}%" aria-valuenow="{{ student.mana }}" aria-valuemin="0" aria-valuemax="100">{{ student.mana }}</div>
+    </div>
+
+    <label for="xp">XP</label>
+    <div class="progress" id="xp">
+        <div class="progress-bar bg-warning" role="progressbar" style="width: {{ student.xp }}%" aria-valuenow="{{ student.xp }}" aria-valuemin="0" aria-valuemax="100">{{ student.xp }}</div>
+    </div>
+</div>
+{% endblock %}

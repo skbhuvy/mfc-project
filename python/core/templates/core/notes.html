@@ -1,0 +1,47 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>SWOT Analysis</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">Strengths</div>
+                    <div class="card-body">
+                        <textarea name="strengths" class="form-control" rows="5">{{ swot.strengths }}</textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">Weaknesses</div>
+                    <div class="card-body">
+                        <textarea name="weaknesses" class="form-control" rows="5">{{ swot.weaknesses }}</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">Opportunities</div>
+                    <div class="card-body">
+                        <textarea name="opportunities" class="form-control" rows="5">{{ swot.opportunities }}</textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">Threats</div>
+                    <div class="card-body">
+                        <textarea name="threats" class="form-control" rows="5">{{ swot.threats }}</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Save</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Your Badges</h1>
+<ul>
+  {% for badge in badges %}
+    <li>{{ badge.icon }} <strong>{{ badge.name }}</strong>: {{ badge.desc }}</li>
+  {% empty %}
+    <li>No badges earned yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

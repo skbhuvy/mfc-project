@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Flashcard Generator</h2>
+    <p>Enter a URL to generate notes from.</p>
+    
+    {% if error %}
+        <div class="alert alert-danger" role="alert">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="url" class="form-label">URL</label>
+            <input type="url" class="form-control" id="url" name="url" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Generate Notes</button>
+    </form>
+</div>
+{% endblock %}

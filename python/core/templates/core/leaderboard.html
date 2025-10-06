@@ -1,0 +1,9 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Leaderboard</h1>
+<ol>
+  {% for student in top_students %}
+    <li>{{ student.user.username }} - XP: {{ student.xp }}</li>
+  {% endfor %}
+</ol>
+{% endblock %}

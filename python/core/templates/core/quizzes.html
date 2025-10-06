@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header bg-info text-white">
+      <h2>Quizzes</h2>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Quiz</th>
+            <th>Subtopic</th>
+            <th>Max Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for quiz in quizzes %}
+          <tr>
+            <td>{{ quiz.title }}</td>
+            <td>{{ quiz.subtopic.name }}</td>
+            <td>{{ quiz.max_score }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="3">No quizzes available.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
