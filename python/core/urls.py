@@ -24,4 +24,7 @@ urlpatterns = [
     path('leaderboard_data/', views_extra.leaderboard_data, name='leaderboard_data'),
     path('student_score_progress/', views_extra.student_score_progress, name='student_score_progress'),
     path('teacher_notes/', views_extra.teacher_notes, name='teacher_notes'),
+    path('generated/<str:fname>/', views.generated_download, name='generated_download'),
+    path('flashcards_test_json/', views.flashcards_test_json, name='flashcards_test_json'),
+    path('download_anki_csv/', views.download_anki_csv, name='download_anki_csv'),
 ]

@@ -3,21 +3,27 @@
 {% block content %}
 <div class="container">
     <h2>Flashcard Generator</h2>
-    <p>Enter a URL to generate notes from.</p>
-    
-    {% if error %}
-        <div class="alert alert-danger" role="alert">
-            {{ error }}
+    <p>All Anki cards from <code>learnquest/anki_cards.csv</code> are shown below.</p>
+
+    {% if not cards %}
+        <div class="alert alert-info">No cards available in the CSV file.</div>
+    {% else %}
+        <hr>
+        <h4>All Anki Cards</h4>
+        <ul class="list-group mb-3">
+            {% for c in cards %}
+                <li class="list-group-item">
+                    <strong>Front:</strong> {{ c.question }}<br>
+                    <strong>Back:</strong> {{ c.answer }}
+                </li>
+            {% endfor %}
+        </ul>
+        <div class="d-flex gap-2">
+            <!-- Direct file download link to the learnquest CSV (served by Django static/files if configured)
+                 If you want to serve via the existing generated_download endpoint, we can move or copy the file
+                 into the 'data' folder and link to it there. -->
+            <a href="{% url 'download_anki_csv' %}" class="btn btn-success">Download anki_cards.csv</a>
         </div>
     {% endif %}
-
-    <form method="post">
-        {% csrf_token %}
-        <div class="mb-3">
-            <label for="url" class="form-label">URL</label>
-            <input type="url" class="form-control" id="url" name="url" required>
-        </div>
-        <button type="submit" class="btn btn-primary">Generate Notes</button>
-    </form>
 </div>
 {% endblock %}
